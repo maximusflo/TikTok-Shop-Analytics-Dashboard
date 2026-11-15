@@ -84,15 +84,15 @@ try:
             st.logout()
 
     # side bar
-    st.sidebar.title('Creator Analytics')
+    st.sidebar.title('Zodif')
     if not st.session_state.get('demo_mode', False):
-        st.title('ZODIF', anchor=False)
+        #st.title('ZODIF', anchor=False)
         st.sidebar.write(f'Logged in as {st.user.name}')
         st.sidebar.write(f'Email: {st.user.email}')
         st.sidebar.space()
         st.sidebar.button('Log out', on_click=st.logout)
     else:
-        st.title('ZODIF - DEMO MODE', anchor=False)
+        st.title('Zodif - DEMO MODE', anchor=False)
         st.info('*All data shown is fictional and for demonstration purposes only.*', icon=':material/info_i:')
 
         st.sidebar.write(f'Logged in as demo user')
@@ -571,7 +571,6 @@ try:
                     
                     session.commit()
                     warning_box.badge(f'Saved entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:', color='green')
-                    time.sleep(1)
 
                 df = utils.load_data(connection, user_id)
 
@@ -601,7 +600,6 @@ try:
                     )
                     session.commit()
                     warning_box.badge(f'Updated entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:', color='green')
-                    time.sleep(1)
 
                 df = utils.load_data(connection, user_id)
 
