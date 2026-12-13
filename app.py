@@ -570,7 +570,7 @@ try:
                     )
                     
                     session.commit()
-                    warning_box.badge(f'Saved entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:', color='green')
+                    warning_box.toast(f'Saved entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:')
 
                 df = utils.load_data(connection, user_id)
 
@@ -599,7 +599,7 @@ try:
                         }
                     )
                     session.commit()
-                    warning_box.badge(f'Updated entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:', color='green')
+                    st.toast(f'Updated entry for {current_date.strftime('%b %d, %Y').replace(' 0', ' ')}', icon=':material/check:')
 
                 df = utils.load_data(connection, user_id)
 
